@@ -9,7 +9,7 @@ Open **`index.html`** by double-clicking it (Firefox or Brave). Nothing needs to
 Copy the whole folder to the computer (for example into `Documents/Guide`) and make a bookmark or desktop shortcut to `index.html`.
 
 ## What's inside
-- 17 guides: desktop tour, internet and Wi-Fi, printers (Wi-Fi and USB), WordCraft, GridCraft, PDFCraft,
+- 18 guides: desktop tour, touchpad, internet and Wi-Fi, printers (Wi-Fi and USB), WordCraft, GridCraft, PDFCraft,
   LibreOffice, Firefox/Brave, Gemini & Google Meet apps, video chat and audio/camera fixes, files and USB drives,
   screenshots, installing apps and updates, settings, shutting down, and a **Helper page** with terminal commands.
 - Two interactive troubleshooters (internet, video calls), search, tick-off progress for each step (saved in the browser),

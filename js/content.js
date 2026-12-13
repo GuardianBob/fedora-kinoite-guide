@@ -14,6 +14,26 @@ window.GUIDES = [
   ],
   fix:[{q:"I clicked something by accident and a window opened.", a:"Close it with the <b>X</b> at the top-right corner of its title bar. Nothing is lost."},{q:"The screen went dark or blank.", a:"Move the mouse or press any key. The screen dims to save power."}]
 },
+{ id:"touchpad", emoji:"👆", cat:"Basics", title:"Using your touchpad", time:"6 min",
+  blurb:"Move, click, scroll, zoom and right-click with a modern touchpad.",
+  intro:"The touchpad (the smooth rectangle under the keyboard) replaces the mouse. Modern touchpads understand <b>more than one finger</b>, so you can scroll and zoom the way you do on a phone. The gestures below work in most programs. <b>Practice in a web page</b>: it's a safe place to try them.",
+  steps:[
+   {h:"Move the pointer and click", p:"Slide <b>one finger</b> to move the pointer. To click, either <b>press down</b> on the touchpad until it clicks, or just <b>tap</b> it lightly if tap-to-click is on. Tap twice quickly to double-click.", img:"touchpad-gestures", cap:"The basic touchpad gestures.", win:"Clicking works just like on a Windows laptop."},
+   {h:"Right-click", p:"Tap <b>two fingers</b> at once, or press down on the <b>bottom-right corner</b> of the touchpad. A menu of extra choices appears. This works on files, links and pictures.", tip:"If nothing happens, check the “Right-click” setting in the Settings step below."},
+   {h:"Scroll", p:"Place <b>two fingers</b> on the touchpad and slide them up or down to scroll a web page or document. Slide sideways to scroll left and right.", tip:"If the page moves the <b>opposite</b> way to what you expect, turn <b>Natural scrolling</b> on or off in Settings."},
+   {h:"Zoom in and out", p:"<b>Pinch</b>: put two fingers on the touchpad and move them <b>apart</b> to zoom in, or <b>together</b> to zoom out. This works in browsers, PDFs and photos. Another way is <kbd>Ctrl</kbd> and the <kbd>+</kbd> or <kbd>-</kbd> key."},
+   {h:"Drag and select", p:"To select text or move a window: <b>tap, then tap again and keep your finger down</b>, and slide. Lift to let go. Or press down with one finger and slide with another. For a <b>window</b>, you can also hold the left press on its title bar and slide."},
+   {h:"Swipe back and forward in the browser", p:"In Firefox and Brave you can usually swipe <b>left or right with two fingers</b> to go back or forward a page. If it doesn't work, the browser's own <kbd>Alt</kbd>+<kbd>←</kbd> and <kbd>Alt</kbd>+<kbd>→</kbd> keys always do."},
+   {h:"Multi-finger swipes", p:"Swiping with <b>three or four fingers</b> can show all your open windows or switch between desktops. The exact swipe depends on your computer's version, so look at <b>Settings → Mouse &amp; Touchpad → Touchpad</b> or <b>Gestures</b> for what's available. They're a bonus; you never need them.", tip:"A palm resting on the pad can cause stray clicks. Keep <b>Disable while typing</b> switched on."},
+   {h:"Change how it behaves", p:"Open <b>Application Launcher → Settings → Mouse &amp; Touchpad → Touchpad</b>. Switch <b>Tap to click</b>, <b>Natural scrolling</b> and the right-click option on or off, and slide <b>Pointer speed</b> to make the pointer faster or slower.", img:"touchpad-settings", cap:"System Settings → Touchpad."}
+  ],
+  fix:[
+   {q:"The pointer jumps around while I type.", a:"Your palm is touching the pad. Turn on <b>Disable while typing</b> in the touchpad settings, and keep your hands slightly raised."},
+   {q:"The pointer is too fast or too slow.", a:"Change <b>Pointer speed</b> in Settings → Mouse &amp; Touchpad → Touchpad."},
+   {q:"The touchpad stopped responding.", a:"Check whether a keyboard key turned it off (a key with a touchpad picture, often on the <kbd>F</kbd> row; you may need <kbd>Fn</kbd> with it). If it still won't work, restart the computer. A USB or Bluetooth <b>mouse</b> will work in the meantime."},
+   {q:"A tap keeps clicking by accident.", a:"Turn <b>Tap to click</b> off in Settings. Then you can click only by pressing down."}
+  ]
+},
 { id:"internet", emoji:"📶", cat:"Everyday", title:"Check and fix your internet connection", time:"5 min",
   blurb:"See whether you're online, join Wi-Fi, and what to try when it isn't working.",
   intro:"Most internet problems are fixed by one of the steps below. Do them in order and stop as soon as it works. Not sure what's wrong? Use the <a href='#/fix/internet'>Internet Troubleshooter</a>, which asks questions and points to the right step.",
@@ -252,11 +272,11 @@ window.GLOSSARY = [
  ["Application Launcher","The Start button, bottom-left."],["Panel","The bar along the bottom (taskbar)."],["System tray","The small icons at the bottom-right: internet, sound, notifications."],
  ["Dolphin","The file manager (File Explorer)."],["Discover","The app store (Microsoft Store)."],["System Settings","Where all settings live (Settings/Control Panel)."],
  ["Kinoite","The version of Fedora you have. It's safer: updates apply after a restart."],["KDE Plasma","The desktop: the windows, panel and menus you see."],["Flatpak","A safe way programs are packaged. Discover installs these."],
- ["Terminal / Konsole","A text window for typing commands. You rarely need it."],["PWA / App","A website installed so it opens in its own window (like Gemini and Meet)."],["Router","The box that gives your home Wi-Fi."],
+ ["Terminal / Konsole","A text window for typing commands. You rarely need it."],["PWA / App","A website installed so it opens in its own window (like Gemini and Meet)."],["Touchpad","The smooth rectangle that moves the pointer. It understands several fingers."],["Router","The box that gives your home Wi-Fi."],
  ["Driver","Software that lets the computer talk to a device such as a printer."],["Sleep","Low-power mode; programs stay open."],["Restart","Turn off and on again; applies updates."],
  ["Ribbon","The row of tabs and buttons across the top of Word-style programs."],["Extract","Take files out of a ZIP file."],["Trash","The Recycle Bin."],["Meta / Super key","The Windows key on your keyboard."]
 ];
 window.CHEAT = [
- ["Start menu","Application Launcher (or <kbd>Win</kbd> key)"],["Taskbar","Panel"],["File Explorer","Dolphin"],["Settings","System Settings"],["Microsoft Store","Discover"],["Recycle Bin","Trash"],["Task Manager (Ctrl+Shift+Esc)","<kbd>Ctrl</kbd>+<kbd>Esc</kbd>"],["Snipping Tool","Spectacle (<kbd>Print Screen</kbd>)"],
+ ["Start menu","Application Launcher (or <kbd>Win</kbd> key)"],["Taskbar","Panel"],["File Explorer","Dolphin"],["Settings","System Settings"],["Microsoft Store","Discover"],["Recycle Bin","Trash"],["Touchpad right-click","Tap two fingers, or press the bottom-right corner"],["Task Manager (Ctrl+Shift+Esc)","<kbd>Ctrl</kbd>+<kbd>Esc</kbd>"],["Snipping Tool","Spectacle (<kbd>Print Screen</kbd>)"],
  ["Lock the screen (Win+L)","<kbd>Meta</kbd>+<kbd>L</kbd>"],["Switch windows (Alt+Tab)","<kbd>Alt</kbd>+<kbd>Tab</kbd> (same)"],["Copy, Cut, Paste","<kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd> (same)"],["Undo","<kbd>Ctrl</kbd>+<kbd>Z</kbd> (same)"],["Save, Print, Find","<kbd>Ctrl</kbd>+<kbd>S</kbd> / <kbd>P</kbd> / <kbd>F</kbd> (same)"],["Windows Update","Discover → Updates, then Restart"],["Control Panel → Printers","Settings → Printers"],["C: drive","Home folder"]
 ];

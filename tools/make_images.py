@@ -261,4 +261,34 @@ for i, (lab, col) in enumerate([("🎤", "#3c4043"), ("📷", "#3c4043"), ("🖥
     s.circle(280 + i * 80, 400, 24, col); s.text(280 + i * 80, 408, lab, 18, "#fff", "normal", "middle")
 s.call(1, 280, 360); s.call(2, 360, 360); s.call(3, 440, 360); s.call(4, 520, 360)
 s.save("meet-controls", "Buttons during a Google Meet call")
+
+# 22 touchpad gestures
+s = S(); s.rect(0, 0, W, H, "#e9edf0", "none", 0)
+def pad(x, y, title):
+    s.rect(x, y, 230, 150, "#fafafa", "#8e959a", 14, 2); s.text(x + 115, y + 176, title, 13, DARK, "bold", "middle")
+def finger(x, y): s.circle(x, y, 13, "#f4b58a", "#c9855a")
+def arrow(x1, y1, x2, y2): s.line(x1, y1, x2, y2, ACC, 4); s.circle(x2, y2, 5, ACC)
+cells = [(40, 30, "Move: slide one finger"), (285, 30, "Click: press down or tap"), (530, 30, "Scroll: slide two fingers"),
+         (40, 240, "Right-click: tap with two fingers"), (285, 240, "Zoom: pinch two fingers"), (530, 240, "Drag: tap, tap again and hold, slide")]
+for x, y, t in cells: pad(x, y, t)
+finger(150, 110); arrow(150, 110, 200, 80)
+finger(400, 105); s.circle(400, 105, 26, "none", ACC); s.circle(400, 105, 38, "none", ACC)
+finger(610, 90); finger(650, 90); arrow(630, 100, 630, 150)
+finger(110 + 0 + 0, 320); finger(150, 320); s.rect(190, 300, 28, 28, "#ffe9b0", "#f5c211", 6); s.text(204, 320, "▤", 14, DARK, "middle")
+finger(355, 310); finger(395, 345); arrow(355, 310, 330, 285); arrow(395, 345, 420, 370)
+finger(600, 320); arrow(600, 320, 660, 350); s.text(655, 300, "hold", 12, MUTE)
+for i, (x, y) in enumerate([(52, 42), (297, 42), (542, 42), (52, 252), (297, 252), (542, 252)]): s.call(i + 1, x, y)
+s.save("touchpad-gestures", "Touchpad gestures")
+
+# 23 touchpad settings
+s = S(); s.rect(0, 0, W, H, "#cfd8e0", "none", 0); s.window(60, 25, 680, 400, "Touchpad — System Settings")
+s.rect(61, 54, 190, 370, "#e6e8ea", "none", 0)
+for i, n in enumerate(["Search…", "Mouse & Touchpad", "Keyboard", "Touchpad", "Screen Edges", "Display"]): s.text(78, 90 + i * 34, n, 14, DARK, "bold" if i == 3 else "normal")
+s.text(275, 90, "Touchpad", 18, DARK, "bold")
+for i, (n, on) in enumerate([("Tap to click", True), ("Tap-and-drag", True), ("Right-click with two-finger tap", True), ("Natural scrolling (like a phone)", False), ("Disable while typing", True)]):
+    yy = 115 + i * 42; s.rect(275, yy, 440, 34, "#fff"); s.text(290, yy + 22, n, 14)
+    s.rect(670, yy + 5, 36, 24, ACC if on else "#bdc3c7", "none", 12); s.circle(694 if on else 682, yy + 17, 9, "#fff")
+s.text(275, 350, "Pointer speed", 14); s.rect(275, 360, 300, 10, "#ddd", "none", 5); s.rect(275, 360, 170, 10, ACC, "none", 5); s.circle(445, 365, 9, "#fff", ACC)
+s.call(1, 240, 187); s.call(2, 655, 132); s.call(3, 655, 216); s.call(4, 600, 365)
+s.save("touchpad-settings", "Touchpad settings page")
 print("images written to", os.path.abspath(OUT), len(os.listdir(OUT)))
