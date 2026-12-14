@@ -4,7 +4,7 @@ var G=window.GUIDES,T=window.TREES,$=function(s,r){return (r||document).querySel
 var main=$("#main"),nav=$("#nav");
 var store={get:function(k,d){try{var v=localStorage.getItem("kg:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
            set:function(k,v){try{localStorage.setItem("kg:"+k,JSON.stringify(v))}catch(e){}}};
-var LEG={"touchpad-gestures":["Move","Click","Scroll","Right-click","Zoom","Drag"],
+var LEG={"switch-network":["Network icon","FishHeadCove (the printer's network)","Connect"],"touchpad-gestures":["Move","Click","Scroll","Right-click","Zoom","Drag"],
 "touchpad-settings":["Touchpad page","Tap to click","Right-click option","Pointer speed"],"launcher":["The launcher (Start) button","Search box: just start typing","Leave menu: shut down, restart"],
 "wifi-menu":["Network icon in the tray","Your connected network","Other networks nearby"],
 "settings-wifi":["Wi-Fi on/off switch","Wi-Fi &amp; Networking page","List of networks"],

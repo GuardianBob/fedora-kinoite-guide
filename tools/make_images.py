@@ -291,4 +291,13 @@ for i, (n, on) in enumerate([("Tap to click", True), ("Tap-and-drag", True), ("R
 s.text(275, 350, "Pointer speed", 14); s.rect(275, 360, 300, 10, "#ddd", "none", 5); s.rect(275, 360, 170, 10, ACC, "none", 5); s.circle(445, 365, 9, "#fff", ACC)
 s.call(1, 240, 187); s.call(2, 655, 132); s.call(3, 655, 216); s.call(4, 600, 365)
 s.save("touchpad-settings", "Touchpad settings page")
+
+# 24 switch networks
+s = desktop(); tray_popup(s, 470, 130, 310, 260, "Wi-Fi networks")
+for i, (n, st) in enumerate([("Black Pearl", "Connected"), ("FishHeadCove", "Printer network"), ("Neighbor_Net", "Secured")]):
+    yy = 165 + i * 56; s.rect(480, yy, 290, 46, "#d6ebf7" if i == 0 else ("#fff3d1" if i == 1 else "#f4f5f6"), ACC if i == 0 else ("#f5c211" if i == 1 else LINE), 6, 2 if i == 1 else 1)
+    s.text(496, yy + 29, n, 15, DARK, "bold" if i < 2 else "normal"); s.text(760, yy + 29, st, 12, MUTE, "normal", "end")
+s.btn(680, 340, 90, 32, "Connect", True)
+s.call(1, W - 100, 400); s.call(2, 462, 249); s.call(3, 692, 340)
+s.save("switch-network", "Switching from Black Pearl to FishHeadCove")
 print("images written to", os.path.abspath(OUT), len(os.listdir(OUT)))
