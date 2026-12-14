@@ -60,3 +60,12 @@ footer{text-align:center;color:var(--mute);font-size:.8rem;padding:20px}
 @media print{.top,#nav,footer,.pager,.chk,#lightbox,.btn{display:none!important}body{background:#fff;color:#000;font-size:12pt}.step{break-inside:avoid;border-color:#999}details{display:block}details>*{display:block}}
 
 .legend{list-style:none;counter-reset:l;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0;margin:4px 0 8px;font-size:.88rem}.legend li{counter-increment:l;display:flex;gap:6px;align-items:center}.legend li:before{content:counter(l);background:#e8590c;color:#fff;border-radius:50%;width:1.5em;height:1.5em;display:grid;place-items:center;font-weight:700;font-size:.8em;flex:none}
+
+.ti{width:56px;height:56px;display:block}
+td img.ti{margin:0;cursor:default;border:0}
+.quiz{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:6px 18px 14px;margin:16px 0}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:8px 0}
+.qbtn{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;display:grid;place-items:center}
+.qbtn:hover:not(:disabled),.qbtn:focus{border-color:var(--acc)}
+.qbtn img{margin:0;border:0;cursor:pointer}
+.quiz .q{border:0;padding:0;margin:.2em 0;background:none}

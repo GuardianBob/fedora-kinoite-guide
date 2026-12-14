@@ -40,6 +40,43 @@ class S:
                f'<title>{e(cap)}</title>' + "".join(s.p) + "</svg>")
         open(os.path.join(OUT, name + ".svg"), "w").write(svg)
 
+
+import math
+def glyph(kind, cx=0, cy=0, k=1.0, col=DARK):
+    """Returns SVG for a tray icon drawn around (0,0) in a ~24 unit box, placed at cx,cy and scaled by k."""
+    st = f'fill="none" stroke="{col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+    g = ""
+    if kind == "wifi":
+        for r in (6, 12, 18):
+            a1, a2 = math.radians(-135), math.radians(-45)
+            g += f'<path d="M{r*math.cos(a1):.1f} {9+r*math.sin(a1):.1f} A{r} {r} 0 0 1 {r*math.cos(a2):.1f} {9+r*math.sin(a2):.1f}" {st}/>'
+        g += f'<circle cx="0" cy="9" r="2" fill="{col}"/>'
+    elif kind == "volume":
+        g = f'<polygon points="-11,-4 -6,-4 1,-10 1,10 -6,4 -11,4" fill="{col}"/><path d="M5 -5 A7 7 0 0 1 5 5" {st}/><path d="M8 -9 A12 12 0 0 1 8 9" {st}/>'
+    elif kind == "battery":
+        g = f'<rect x="-12" y="-6" width="21" height="12" rx="2" {st}/><rect x="9" y="-2.5" width="3" height="5" fill="{col}"/><rect x="-10" y="-4" width="13" height="8" fill="#27ae60"/>'
+    elif kind == "brightness":
+        g = f'<circle cx="0" cy="0" r="5" fill="{col}"/>' + "".join(f'<line x1="{8*math.cos(i*math.pi/4):.1f}" y1="{8*math.sin(i*math.pi/4):.1f}" x2="{12*math.cos(i*math.pi/4):.1f}" y2="{12*math.sin(i*math.pi/4):.1f}" {st}/>' for i in range(8))
+    elif kind == "bluetooth":
+        g = f'<path d="M-5 -5 L5 5 L0 10 L0 -10 L5 -5 L-5 5" {st}/>'
+    elif kind == "bell":
+        g = f'<path d="M-8 6 Q-8 4 -6 2 V-2 A6 6 0 0 1 6 -2 V2 Q8 4 8 6 Z" {st}/><circle cx="0" cy="9.5" r="2" fill="{col}"/>'
+    elif kind == "clipboard":
+        g = f'<rect x="-8" y="-8" width="16" height="19" rx="2" {st}/><rect x="-4" y="-11" width="8" height="5" rx="1" fill="{col}"/><line x1="-4" y1="0" x2="4" y2="0" {st}/><line x1="-4" y1="5" x2="4" y2="5" {st}/>'
+    elif kind == "keyboard":
+        g = f'<text x="0" y="6" font-size="17" font-weight="bold" fill="{col}" text-anchor="middle">us</text>'
+    elif kind == "usb":
+        g = f'<rect x="-7" y="-3" width="14" height="13" rx="2" {st}/><rect x="-4" y="-10" width="8" height="7" fill="{col}"/>'
+    elif kind == "printer":
+        g = f'<rect x="-6" y="-10" width="12" height="7" fill="#fff" stroke="{col}" stroke-width="2"/><rect x="-11" y="-3" width="22" height="10" rx="2" {st}/><rect x="-6" y="3" width="12" height="8" fill="#fff" stroke="{col}" stroke-width="2"/>'
+    elif kind == "updates":
+        g = f'<path d="M8 -3 A9 9 0 1 0 9 3" {st}/><polygon points="3,-8 11,-8 9,0" fill="{col}"/>'
+    elif kind == "more":
+        g = f'<path d="M-8 4 L0 -4 L8 4" {st}/>'
+    elif kind == "clock":
+        g = f'<text x="0" y="5" font-size="14" font-weight="bold" fill="{col}" text-anchor="middle">10:42</text>'
+    return f'<g transform="translate({cx} {cy}) scale({k})">{g}</g>'
+
 def desktop(clock="10:42", tray=True):
     s = S(); s.rect(0, 0, W, H, "#2b5a84", "none", 0)
     s.add(f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b7bb8"/><stop offset="1" stop-color="#1c3f63"/></linearGradient></defs>')
@@ -48,7 +85,8 @@ def desktop(clock="10:42", tray=True):
     s.rect(0, H - 40, W, 40, BG, "#a0a5a9", 0)
     s.rect(8, H - 34, 28, 28, ACC, ACC, 6); s.text(22, H - 14, "▦", 16, "#fff", "bold", "middle")
     if tray:
-        s.icon(W - 130, H - 20, "net"); s.icon(W - 100, H - 20, "vol"); s.icon(W - 70, H - 20, "bell")
+        for i, kd in enumerate(["more", "bluetooth", "brightness", "battery", "volume", "wifi", "bell"]):
+            s.add(glyph(kd, W - 250 + i * 30 + (0 if i < 6 else 0), H - 20, 0.72))
         s.text(W - 40, H - 17, clock, 13, DARK, "bold", "middle"); s.text(W - 40, H - 4, "Mon", 10, MUTE, "normal", "middle")
     return s
 
@@ -300,4 +338,18 @@ for i, (n, st) in enumerate([("Black Pearl", "Connected"), ("FishHeadCove", "Pri
 s.btn(680, 340, 90, 32, "Connect", True)
 s.call(1, W - 100, 400); s.call(2, 462, 249); s.call(3, 692, 340)
 s.save("switch-network", "Switching from Black Pearl to FishHeadCove")
+
+# tray overview + individual icon files
+kinds = [("wifi","Wi-Fi"),("volume","Sound"),("battery","Battery"),("brightness","Brightness"),("bluetooth","Bluetooth"),("bell","Notifications"),("more","More icons"),("clock","Clock")]
+s = S(); s.rect(0, 0, W, H, "#eef2f5", "none", 0)
+s.text(400, 40, "The little icons at the bottom-right of the screen", 20, DARK, "bold", "middle")
+for i, (kd, nm) in enumerate(kinds):
+    x = 25 + (i % 4) * 190; y = 70 + (i // 4) * 185
+    s.rect(x, y, 175, 165, "#fff", "#b9c3cb", 12, 2)
+    s.add(glyph(kd, x + 88, y + 70, 2.6 if kd != "clock" else 2.2)); s.text(x + 88, y + 140, nm, 16, DARK, "bold", "middle"); s.call(i + 1, x + 18, y + 18)
+s.save("tray-overview", "The most common tray icons")
+for kd in ["wifi","volume","battery","brightness","bluetooth","bell","clipboard","keyboard","usb","printer","updates","more","clock"]:
+    t = S(); t.rect(0, 0, 64, 64, "#eff0f1", "#a0a5a9", 12, 2); t.add(glyph(kd, 32, 32, 1.45 if kd != "clock" else 1.2))
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" font-family="Noto Sans, Segoe UI, Arial, sans-serif" role="img" aria-label="%s icon"><title>%s icon</title>%s</svg>' % (kd, kd, "".join(t.p)))
+    open(os.path.join(OUT, "tray-" + kd + ".svg"), "w").write(svg)
 print("images written to", os.path.abspath(OUT), len(os.listdir(OUT)))

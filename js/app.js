@@ -4,7 +4,7 @@ var G=window.GUIDES,T=window.TREES,$=function(s,r){return (r||document).querySel
 var main=$("#main"),nav=$("#nav");
 var store={get:function(k,d){try{var v=localStorage.getItem("kg:"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
            set:function(k,v){try{localStorage.setItem("kg:"+k,JSON.stringify(v))}catch(e){}}};
-var LEG={"switch-network":["Network icon","FishHeadCove (the printer's network)","Connect"],"touchpad-gestures":["Move","Click","Scroll","Right-click","Zoom","Drag"],
+var LEG={"tray-overview":["Wi-Fi (curved lines)","Sound (speaker)","Battery","Brightness (sun)","Bluetooth","Notifications (bell)","Hidden icons (^)","Clock"],"switch-network":["Network icon","FishHeadCove (the printer's network)","Connect"],"touchpad-gestures":["Move","Click","Scroll","Right-click","Zoom","Drag"],
 "touchpad-settings":["Touchpad page","Tap to click","Right-click option","Pointer speed"],"launcher":["The launcher (Start) button","Search box: just start typing","Leave menu: shut down, restart"],
 "wifi-menu":["Network icon in the tray","Your connected network","Other networks nearby"],
 "settings-wifi":["Wi-Fi on/off switch","Wi-Fi &amp; Networking page","List of networks"],
@@ -57,7 +57,7 @@ function home(){
   buildNav("home");
   var total=0,c=0;G.forEach(function(g){var p=prog(g);total+=p.n;c+=p.c});
   var h='<section class="hero"><h1>Welcome! 👋</h1><p class="lead">This guide helps you use your computer after moving from Windows. Nothing here needs the internet, and you can’t break anything by reading it.</p>'
-   +'<p><a class="btn" href="#/g/first-look">Start here: your desktop</a><a class="btn alt" href="#/fix/internet">🔧 My internet isn’t working</a><a class="btn alt" href="#/g/printer">🖨 Set up my printer</a></p>'
+   +'<p><a class="btn" href="#/g/tray-icons">🔣 What are the little icons?</a><a class="btn" href="#/g/first-look">Start here: your desktop</a><a class="btn alt" href="#/fix/internet">🔧 My internet isn’t working</a><a class="btn alt" href="#/g/printer">🖨 Set up my printer</a></p>'
    +(total?'<div class="cap">Steps you’ve ticked off: '+c+' of '+total+'</div><div class="bar"><i style="width:'+(100*c/total)+'%"></i></div>':'')+'</section>';
   CATS.forEach(function(cat){
     var list=G.filter(function(g){return g.cat===cat});if(!list.length)return;
@@ -73,7 +73,7 @@ function box(cls,label,html){return '<div class="box '+cls+'"><b class="lbl">'+l
 function guideView(id){
   var g=guide(id);if(!g)return notFound();buildNav("g");
   var idx=G.indexOf(g),p=prog(g);
-  var h='<div class="crumbs"><a href="#/">Home</a> › '+g.cat+'</div><h1>'+g.emoji+' '+g.title+'</h1><p class="lead">'+g.intro+'</p>';
+  var h='<div class="crumbs"><a href="#/">Home</a> › '+g.cat+'</div><h1>'+g.emoji+' '+g.title+'</h1><p class="lead">'+g.intro+'</p>'+(g.widget?'<div id="quiz" class="quiz"></div>':'');
   if(g.cat!=="Help"&&p.n)h+='<div class="cap" id="pcap">'+p.c+' of '+p.n+' steps done</div><div class="bar"><i id="pbar" style="width:'+(100*p.c/p.n)+'%"></i></div>';
   if(g.table){h+='<table><thead><tr>'+g.table.head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+g.table.rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'}
   (g.code||[]).forEach(function(c){h+='<h3>'+c.t+'</h3><pre><button class="copy" type="button">Copy</button><code>'+esc(c.c)+'</code></pre>'});
@@ -98,6 +98,7 @@ function guideView(id){
     var q=prog(g);var b=$('#pbar');if(b)b.style.width=(100*q.c/q.n)+'%';var pc=$('#pcap');if(pc)pc.textContent=q.c+' of '+q.n+' steps done'}});
   [].forEach.call(main.querySelectorAll('.copy'),function(b){b.onclick=function(){var t=b.nextSibling.textContent;
     (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied ✓'},function(){var r=document.createRange();r.selectNodeContents(b.nextSibling);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Press Ctrl+C'})}});
+  if(g.widget==='trayquiz')trayQuiz($('#quiz'));
   document.title=g.title+' · My Computer Guide';
 }
 function fixView(id){
@@ -131,6 +132,27 @@ function cheat(){buildNav("cheat");
 function glossary(){buildNav("glossary");
   main.innerHTML='<h1>📖 Words explained</h1><p class="lead">Plain-English meanings.</p>'+window.GLOSSARY.slice().sort(function(a,b){return a[0].localeCompare(b[0])}).map(function(r){return '<details><summary>'+r[0]+'</summary><p>'+r[1]+'</p></details>'}).join('');document.title="Glossary";}
 function notFound(){buildNav("");main.innerHTML='<h1>Page not found</h1><p><a class="btn" href="#/">Go to Home</a></p>'}
+
+
+/* ---------- "Find the icon" practice game ---------- */
+function trayQuiz(host){
+  var items=[["wifi","Wi-Fi (internet)","curved lines like a fan"],["volume","Sound","a speaker with waves"],["battery","Battery","a battery shape"],["brightness","Brightness","a sun"],["bluetooth","Bluetooth","an angular shape like a sideways B"],["bell","Notifications","a bell"]];
+  var score=0,tries=0,target;
+  function round(){
+    target=items[Math.floor(Math.random()*items.length)];
+    var order=items.slice().sort(function(){return Math.random()-.5});
+    host.innerHTML='<h2>🎯 Practice: find the icon</h2><p class="q">Which one is the <b>'+target[1]+'</b> icon?</p><div class="qgrid">'
+     +order.map(function(it){return '<button type="button" class="qbtn" data-k="'+it[0]+'" aria-label="'+it[1]+' icon"><img src="img/tray-'+it[0]+'.svg" alt="" width="72" height="72"></button>'}).join('')
+     +'</div><div id="qfb" role="status" aria-live="polite"></div><p class="cap">Score: '+score+' right out of '+tries+'</p>';
+    [].forEach.call(host.querySelectorAll('.qbtn'),function(b){b.onclick=function(){
+      tries++;var ok=b.dataset.k===target[0],picked=items.filter(function(i){return i[0]===b.dataset.k})[0];if(ok)score++;
+      host.querySelector('#qfb').innerHTML=ok?'<div class="ans good"><b>Yes!</b> That is '+target[1]+': '+target[2]+'.</div><button class="btn" id="qn" type="button">Next →</button>'
+        :'<div class="ans fixit"><b>Not quite.</b> That one is <b>'+picked[1]+'</b> ('+picked[2]+'). The <b>'+target[1]+'</b> icon is '+target[2]+'. Try again.</div>';
+      host.querySelector('.cap').textContent='Score: '+score+' right out of '+tries;
+      if(ok){[].forEach.call(host.querySelectorAll('.qbtn'),function(x){x.disabled=true});host.querySelector('#qn').onclick=round}}});
+  }
+  round();
+}
 
 /* ---------- router ---------- */
 function route(){
